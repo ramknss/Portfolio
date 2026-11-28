@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sreeram Kandukuri — Detection Engineer specializing in Splunk, Cortex XSIAM, Sumo Logic, MITRE ATT&CK, and multi-source telemetry analysis."
+    />
+    <title>Sreeram Kandukuri | Detection Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: {
+                950: '#060911',
+                900: '#0B111E',
+                850: '#101829',
+                800: '#162033',
+                700: '#1E2B42',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <style>
+      html {
+        scroll-padding-top: 5rem;
+      }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #060911;
+        color: #f1f5f9;
+      }
+      .bg-grid-pattern {
+        background-size: 40px 40px;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      }
+      .glass-panel {
+        background: rgba(13, 19, 31, 0.8);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      @keyframes pulse-subtle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      @keyframes float-gentle {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .animate-float-gentle {
+        animation: float-gentle 5.5s ease-in-out infinite;
+      }
+      .perspective-stage {
+        perspective: 1100px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .animate-pulse-subtle, .animate-float-gentle { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-obsidian-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      Skip to content
+    </a>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 glass-panel">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <a
+          href="#top"
+          class="group flex items-center gap-2.5 rounded-md text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400 transition group-hover:border-sky-400/60 group-hover:bg-sky-500/15">
+            <i data-lucide="shield" class="h-4 w-4"></i>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm font-semibold tracking-tight text-slate-100">Sreeram Kandukuri</span>
+            <span class="block font-mono text-[11px] text-slate-400">Detection Engineer</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex" id="desktop-nav">
+          <a href="#workbench" data-nav="workbench" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-sky-300 bg-sky-500/10 transition">Detection Lab</a>
+          <a href="#experience" data-nav="experience" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">Experience</a>
+          <a href="#skills" data-nav="skills" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">Capabilities</a>
+          <a href="#projects" data-nav="projects" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">Projects</a>
+          <a href="#credentials" data-nav="credentials" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">Credentials</a>
+          <a href="#contact" data-nav="contact" class="nav-link rounded-md px-3 py-1.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 transition">Contact</a>
+        </nav>
+
+        <div class="hidden items-center gap-2.5 md:flex">
+          <a
+            href="Sreeram_Kandukuri_Resume.pdf"
+            download="Sreeram_Kandukuri_Resume.pdf"
+            class="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3.5 py-2 text-xs font-semibold text-sky-200 transition hover:border-sky-400 hover:bg-sky-500/25"
+          >
+            <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            Resume PDF
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-obsidian-900 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden"
+        >
+          <i data-lucide="menu" class="h-5 w-5" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-obsidian-900 px-4 py-4 md:hidden">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="#workbench" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Detection Lab</a>
+          <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Experience</a>
+          <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Capabilities</a>
+          <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Projects</a>
+          <a href="#credentials" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Credentials</a>
+          <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white">Contact</a>
+          <a
+            href="Sreeram_Kandukuri_Resume.pdf"
+            download="Sreeram_Kandukuri_Resume.pdf"
+            class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200"
+          >
+            <i data-lucide="download" class="h-4 w-4"></i>
+            Download Resume (PDF)
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section id="top" class="relative overflow-hidden border-b border-slate-800/70">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-pattern opacity-70"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-subtle"></span>
+              Open to Detection Engineering &amp; SOC Roles
+            </div>
+
+            <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+              Sreeram Kandukuri
+              <span class="mt-2 block bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-2xl font-semibold text-transparent sm:text-3xl">
+                Detection Engineer · SIEM, XDR Telemetry &amp; Threat Detection
+              </span>
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Cybersecurity professional with production experience in Detection Engineering and SIEM platforms including Splunk, Sumo Logic, and Cortex XSIAM. Experienced in analyzing diverse log sources including Windows Event Logs, Microsoft Entra ID, Unix, and Endpoint/XDR telemetry, with knowledge of MITRE ATT&amp;CK and security monitoring.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#workbench"
+                class="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400"
+              >
+                Explore Detection Lab
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+
+              <a
+                href="Sreeram_Kandukuri_Resume.pdf"
+                download="Sreeram_Kandukuri_Resume.pdf"
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-obsidian-900 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-500/50 hover:bg-obsidian-800"
+              >
+                <i data-lucide="download" class="h-4 w-4 text-sky-400"></i>
+                Download Resume
+              </a>
+
+              <button
+                id="hero-copy-email-btn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-obsidian-900/70 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+              >
+                <i data-lucide="copy" class="h-4 w-4 text-slate-400"></i>
+                <span id="hero-copy-email-label">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-5 text-sm text-slate-400">
+              <a
+                href="https://github.com/ramknss"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 transition hover:text-sky-300"
+              >
+                <i data-lucide="github" class="h-4 w-4"></i>
+                github.com/ramknss
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sriram-kandukuri/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 transition hover:text-sky-300"
+              >
+                <i data-lucide="linkedin" class="h-4 w-4"></i>
+                Sai Sreeram Kandukuri
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Floating Interactive Portrait -->
+          <div class="flex flex-col items-center justify-center lg:col-span-5">
+            <div class="perspective-stage relative w-full max-w-[330px] sm:max-w-[350px]">
+              <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-sky-500/20 via-cyan-400/10 to-emerald-400/20 blur-2xl"></div>
+
+              <div class="animate-float-gentle">
+                <div
+                  id="portrait-tilt-card"
+                  style="transform-style: preserve-3d; transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);"
+                  class="group relative rounded-3xl border border-sky-500/30 bg-obsidian-900/90 p-2.5 shadow-2xl shadow-sky-950/60"
+                >
+                  <button
+                    id="portrait-toggle-btn"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Toggle interactive profile details on portrait"
+                    class="relative block aspect-square w-full overflow-hidden rounded-2xl bg-obsidian-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <img
+                      id="hero-portrait-img"
+                      src="IMG20251227153109.png"
+                      alt="Sreeram Kandukuri — Detection Engineer portrait"
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    />
+
+                    <div id="portrait-glare" aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200"></div>
+
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/30 to-transparent"></div>
+
+                    <div id="portrait-overlay" class="hidden absolute inset-0 flex flex-col justify-between bg-obsidian-950/88 p-5 backdrop-blur-md">
+                      <div>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                          <i data-lucide="sparkles" class="h-3 w-3"></i>
+                          PROFILE SNAPSHOT
+                        </span>
+                        <p class="mt-3 text-base font-bold text-white">Sreeram Kandukuri</p>
+                        <p class="font-mono text-xs text-sky-300">Detection Engineer</p>
+                      </div>
+
+                      <dl class="space-y-2 font-mono text-xs">
+                        <div class="flex justify-between border-b border-slate-800 pb-1.5">
+                          <dt class="text-slate-400">SIEM</dt>
+                          <dd class="text-slate-100">Splunk · XSIAM · Sumo</dd>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-1.5">
+                          <dt class="text-slate-400">SOAR</dt>
+                          <dd class="text-emerald-300">Tines Basic &amp; Adv.</dd>
+                        </div>
+                        <div class="flex justify-between">
+                          <dt class="text-slate-400">Degree</dt>
+                          <dd class="text-slate-100">B.Tech CS (8.86/10)</dd>
+                        </div>
+                      </dl>
+
+                      <span class="font-mono text-[11px] text-slate-400">Click anywhere on card to return to photo</span>
+                    </div>
+
+                    <div id="portrait-hint" class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+                      <span class="rounded-lg border border-slate-700/80 bg-obsidian-950/85 px-2.5 py-1 font-mono text-[11px] text-slate-200 backdrop-blur-md">Click card for quick stats</span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20"></span>
+                    </div>
+                  </button>
+
+                  <div id="portrait-pill-top" style="transition: transform 500ms ease;" class="pointer-events-none absolute -left-3 -top-3 hidden rounded-xl border border-sky-500/40 bg-obsidian-900/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-200 shadow-lg backdrop-blur-md sm:block">
+                    Detection Engineer
+                  </div>
+
+                  <div id="portrait-pill-bottom" style="transition: transform 500ms ease;" class="pointer-events-none absolute -bottom-3 -right-3 hidden rounded-xl border border-emerald-500/40 bg-obsidian-900/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-300 shadow-lg backdrop-blur-md sm:block">
+                    SIEM
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="mt-4 flex items-center justify-center gap-2">
+                <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+                <button
+                  id="photo-upload-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-obsidian-900/80 px-3 py-1.5 text-[11px] font-medium text-slate-400 transition hover:border-sky-500/40 hover:text-sky-200"
+                >
+                  <i data-lucide="upload" class="h-3.5 w-3.5"></i>
+                  Preview your own photo
+                </button>
+              </div> -->
+            </div>
+          </div>
+          </div>
+
+          <!-- Bottom Full-Width Row: Detection Stack Overview -->
+          <div class="mt-14 rounded-2xl border border-slate-800 bg-obsidian-900/90 p-5 shadow-2xl shadow-black/40 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="radar" class="h-4 w-4 text-sky-400"></i>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Detection Stack Overview
+                </span>
+              </div>
+              <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                MITRE ATT&amp;CK Aligned
+              </span>
+            </div>
+
+            <div class="mt-5 grid gap-5 lg:grid-cols-12">
+              <div class="lg:col-span-5">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">01 · Telemetry Sources Analyzed</p>
+                <div class="mt-2.5 grid grid-cols-2 gap-2">
+                  <div class="rounded-lg border border-slate-800 bg-obsidian-950/80 px-3 py-2 text-xs font-medium text-slate-200">Windows Event Logs</div>
+                  <div class="rounded-lg border border-slate-800 bg-obsidian-950/80 px-3 py-2 text-xs font-medium text-slate-200">Microsoft Entra ID</div>
+                  <div class="rounded-lg border border-slate-800 bg-obsidian-950/80 px-3 py-2 text-xs font-medium text-slate-200">Unix Logs</div>
+                  <div class="rounded-lg border border-slate-800 bg-obsidian-950/80 px-3 py-2 text-xs font-medium text-slate-200">Endpoint / XDR Telemetry</div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-3">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">02 · Production SIEM &amp; XDR</p>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-medium text-sky-200">
+                    <i data-lucide="terminal" class="h-3.5 w-3.5 text-sky-400"></i>Splunk
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-medium text-sky-200">
+                    <i data-lucide="terminal" class="h-3.5 w-3.5 text-sky-400"></i>Cortex XSIAM
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-medium text-sky-200">
+                    <i data-lucide="terminal" class="h-3.5 w-3.5 text-sky-400"></i>Sumo Logic
+                  </span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">03 · SOAR &amp; Engineering Foundation</p>
+                <div class="mt-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5">
+                  <div class="flex items-start gap-2.5">
+                    <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+                    <p class="text-xs leading-relaxed text-slate-300">
+                      Tines Basic &amp; Advanced Certified · B.Tech CS (8.86/10) · Full-Stack experience in Python, C#, Java, SQL, ASP.NET, Django &amp; TypeScript.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Detection Workbench -->
+      <section id="workbench" class="border-b border-slate-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Interactive Detection Lab</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Multi-SIEM Telemetry &amp; Rule Workbench</h2>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+                Interactive demonstration of detection engineering workflows across the log sources and SIEM platforms in my stack. Switch log sources, compare query logic across Splunk, Cortex XSIAM, and Sumo Logic, and run a sample telemetry evaluation.
+              </p>
+            </div>
+            <span class="self-start rounded-md border border-slate-800 bg-obsidian-900 px-3 py-1 font-mono text-[11px] text-slate-400 md:self-auto">
+              Sample Telemetry Demo · Non-Proprietary
+            </span>
+          </div>
+
+          <div id="scenario-tabs" role="tablist" aria-label="Log source scenarios" class="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+
+          <div class="mt-5 grid gap-6 lg:grid-cols-12">
+            <!-- Left: Query Panel -->
+            <div class="flex flex-col rounded-2xl border border-slate-800 bg-obsidian-900/90 lg:col-span-7">
+              <div class="border-b border-slate-800 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="rule-severity" class="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-amber-300"></span>
+                  <span id="rule-mitre" class="font-mono text-xs text-slate-400"></span>
+                </div>
+                <h3 id="rule-title" class="mt-3 text-lg font-semibold text-white"></h3>
+                <p id="rule-objective" class="mt-1.5 text-sm leading-relaxed text-slate-400"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-obsidian-950/60 px-4 py-2.5">
+                <div id="siem-tabs" class="flex items-center gap-1.5" role="tablist" aria-label="SIEM platform"></div>
+                <button
+                  id="copy-query-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-slate-800 bg-obsidian-900 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+                >
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  <span id="copy-query-label">Copy Query</span>
+                </button>
+              </div>
+
+              <div class="flex-1 overflow-x-auto bg-obsidian-950 p-5">
+                <pre class="font-mono text-xs leading-6 text-sky-100 sm:text-[13px]"><code id="query-code"></code></pre>
+              </div>
+            </div>
+
+            <!-- Right: Sample Telemetry Stream -->
+            <div class="flex flex-col rounded-2xl border border-slate-800 bg-obsidian-900/90 lg:col-span-5">
+              <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Sample Telemetry Stream</h3>
+                  <p class="text-xs text-slate-400">Evaluate detection logic against benign vs. suspicious events</p>
+                </div>
+                <button
+                  id="run-sim-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+                >
+                  <i data-lucide="play" class="h-3.5 w-3.5"></i>
+                  <span>Run Test</span>
+                </button>
+              </div>
+
+              <div id="telemetry-events" class="flex-1 space-y-3.5 p-5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="border-b border-slate-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Experience &amp; Engineering Background</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Production Detection Engineering &amp; Software Internships</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+            Combining hands-on security detection engineering in a production environment with a full-stack software development foundation in .NET, Java, Python, and Django.
+          </p>
+
+          <div class="mt-10 space-y-6">
+            <article class="rounded-2xl border border-sky-500/40 bg-gradient-to-br from-obsidian-900 via-obsidian-900 to-sky-950/25 p-6 shadow-xl shadow-sky-950/20 sm:p-7">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-500/40 bg-sky-500/15 text-sky-300">
+                    <i data-lucide="shield" class="h-5 w-5"></i>
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-white">Detection Engineering — Cybersecurity</h3>
+                      <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-300 ring-1 ring-inset ring-sky-500/30">Production Experience</span>
+                    </div>
+                    <p class="mt-0.5 text-sm font-medium text-slate-300">Production Environment</p>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-slate-400 sm:text-right">Production Experience</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Worked on security detection engineering across enterprise SIEM and XDR platforms to monitor threats and analyze multi-source security telemetry.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Built and worked with security detections across Splunk, Sumo Logic, and Cortex XSIAM.</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Analyzed Windows Event Logs, Microsoft Entra ID Sign-in and Audit Logs, Unix Logs, and Endpoint/XDR Logs for security monitoring and threat detection.</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>Applied MITRE ATT&amp;CK concepts to structure threat visibility across identity, endpoint, and host telemetry.</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Splunk</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Sumo Logic</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Cortex XSIAM</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">MITRE ATT&amp;CK</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">SIEM</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">XDR</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Windows Event Logs</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Microsoft Entra ID</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Unix</span>
+              </div>
+            </article>
+
+            <article class="rounded-2xl border border-slate-800 bg-obsidian-900/75 p-6 transition hover:border-slate-700 sm:p-7">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-obsidian-950 text-slate-300">
+                    <i data-lucide="briefcase" class="h-5 w-5"></i>
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-white">Intern — Full-Stack Web Development</h3>
+                      <span class="rounded-full bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">Internship</span>
+                    </div>
+                    <p class="mt-0.5 text-sm font-medium text-slate-300">Infosys</p>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-slate-400 sm:text-right">January 2025 – June 2025</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Gained practical experience in full-stack web development using Java, SQL, and the Microsoft .NET technology stack.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500"></span><span>Developed backend services with C#, ASP.NET, and Entity Framework alongside Angular for frontend development.</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500"></span><span>Strengthened foundational skills in web application development, database management, clean architecture, and secure coding practices.</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Java</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">SQL</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">C#</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">ASP.NET</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Entity Framework</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Angular</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Secure Coding</span>
+              </div>
+            </article>
+
+            <article class="rounded-2xl border border-slate-800 bg-obsidian-900/75 p-6 transition hover:border-slate-700 sm:p-7">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-obsidian-950 text-slate-300">
+                    <i data-lucide="briefcase" class="h-5 w-5"></i>
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-white">Django Learning Intern</h3>
+                      <span class="rounded-full bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">Internship</span>
+                    </div>
+                    <p class="mt-0.5 text-sm font-medium text-slate-300">APSSDC</p>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-slate-400 sm:text-right">June 2023 – August 2023</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Completed hands-on training and project work in Django web application development.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500"></span><span>Built practical proficiency in Django framework workflows, models, views, and templates.</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500"></span><span>Contributed to real projects during the internship tenure.</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Python</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Django</span>
+                <span class="rounded-md border border-slate-800 bg-obsidian-950/90 px-2.5 py-1 font-mono text-xs text-slate-300">Web Development</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Matrix -->
+      <section id="skills" class="border-b border-slate-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Technical Capabilities</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Security &amp; Software Engineering Stack</h2>
+            </div>
+            <div id="skill-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter technical capabilities"></div>
+          </div>
+          <div id="skills-grid" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="border-b border-slate-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Engineering Projects</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Selected Repositories</h2>
+              <p class="mt-2 max-w-2xl text-sm text-slate-400">
+                Applied machine learning and full-stack software projects demonstrating data analysis, classification modeling, and backend application engineering.
+              </p>
+            </div>
+            <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by domain"></div>
+          </div>
+          <div id="projects-grid" class="mt-8 grid gap-6 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- Credentials -->
+      <section id="credentials" class="border-b border-slate-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Certifications &amp; Education</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Verified Credentials</h2>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-12">
+            <div class="rounded-2xl border border-slate-800 bg-obsidian-900/80 p-6 lg:col-span-6">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="award" class="h-5 w-5 text-emerald-400"></i>
+                <h3 class="text-lg font-bold text-white">Security Automation Certifications</h3>
+              </div>
+              <div class="mt-5 space-y-4">
+                <div class="rounded-xl border border-emerald-500/25 bg-obsidian-950/80 p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">Tines</span>
+                    <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-200">Advanced</span>
+                  </div>
+                  <h4 class="mt-1.5 text-base font-semibold text-white">Tines Advanced Certification</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400">Advanced security orchestration, workflow automation, and alert enrichment patterns.</p>
+                </div>
+                <div class="rounded-xl border border-emerald-500/25 bg-obsidian-950/80 p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">Tines</span>
+                    <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-200">Foundational</span>
+                  </div>
+                  <h4 class="mt-1.5 text-base font-semibold text-white">Tines Basic Certification</h4>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400">Foundational security automation workflows, event routing, and action building.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-obsidian-900/80 p-6 lg:col-span-6">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="graduation-cap" class="h-5 w-5 text-sky-400"></i>
+                <h3 class="text-lg font-bold text-white">Academic Background</h3>
+              </div>
+              <div class="mt-5 space-y-3.5">
+                <div class="rounded-xl border border-sky-500/35 bg-sky-500/5 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white">B.Tech in Computer Science</h4>
+                    <span class="font-mono text-xs text-slate-400">2021 – 2025</span>
+                  </div>
+                  <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-300">SRM University</span>
+                    <span class="rounded-md border border-slate-700 bg-obsidian-900 px-2 py-0.5 font-mono font-semibold text-sky-300">GPA: 8.86 / 10</span>
+                  </div>
+                </div>
+                <div class="rounded-xl border border-slate-800/90 bg-obsidian-950/70 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white">Class 12th</h4>
+                    <span class="font-mono text-xs text-slate-400">2019 – 2021</span>
+                  </div>
+                  <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-300">BIEAP</span>
+                    <span class="rounded-md border border-slate-700 bg-obsidian-900 px-2 py-0.5 font-mono font-semibold text-sky-300">950 / 1000</span>
+                  </div>
+                </div>
+                <div class="rounded-xl border border-slate-800/90 bg-obsidian-950/70 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white">Class 10th</h4>
+                    <span class="font-mono text-xs text-slate-400">2019</span>
+                  </div>
+                  <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-300">BSEAP</span>
+                    <span class="rounded-md border border-slate-700 bg-obsidian-900 px-2 py-0.5 font-mono font-semibold text-sky-300">9.8 / 10</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">Recruiter &amp; Hiring Contact</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Let's Connect</h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                Interested in discussing Detection Engineering, SIEM/XDR monitoring, or Security Operations roles? Reach out directly via email, phone, or LinkedIn, or download my resume PDF below.
+              </p>
+
+              <div class="mt-6 space-y-3">
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian-900/90 px-4 py-3">
+                  <a href="mailto:sreeramknss@gmail.com" class="flex items-center gap-3 text-sm font-medium text-slate-200 hover:text-sky-300">
+                    <i data-lucide="mail" class="h-4 w-4 text-sky-400"></i>
+                    sreeramknss@gmail.com
+                  </a>
+                  <button id="copy-email-btn" type="button" aria-label="Copy email address" class="rounded-md border border-slate-700 bg-obsidian-950 p-1.5 text-slate-300 transition hover:border-sky-500/50 hover:text-white">
+                    <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian-900/90 px-4 py-3">
+                  <a href="tel:+919493054250" class="flex items-center gap-3 text-sm font-medium text-slate-200 hover:text-sky-300">
+                    <i data-lucide="phone" class="h-4 w-4 text-sky-400"></i>
+                    +91 9493054250
+                  </a>
+                  <button id="copy-phone-btn" type="button" aria-label="Copy phone number" class="rounded-md border border-slate-700 bg-obsidian-950 p-1.5 text-slate-300 transition hover:border-sky-500/50 hover:text-white">
+                    <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap gap-2.5">
+                <a href="https://www.linkedin.com/in/sriram-kandukuri/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-obsidian-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-sky-300">
+                  <i data-lucide="linkedin" class="h-4 w-4"></i>LinkedIn
+                </a>
+                <a href="https://github.com/ramknss" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-obsidian-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-sky-300">
+                  <i data-lucide="github" class="h-4 w-4"></i>GitHub
+                </a>
+                <a href="Sreeram_Kandukuri_Resume.pdf" download="Sreeram_Kandukuri_Resume.pdf" class="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3.5 py-2 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25">
+                  <i data-lucide="download" class="h-4 w-4"></i>Download Resume PDF
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-obsidian-900/90 p-6 lg:col-span-7">
+              <h3 class="text-base font-bold text-white">Quick Interview Inquiry</h3>
+              <p class="mt-1 text-xs text-slate-400">
+                Composes a pre-filled email directly in your default mail client (static, GitHub Pages compatible).
+              </p>
+
+              <form id="contact-form" class="mt-5 space-y-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-medium text-slate-300">Your Name</label>
+                    <input id="contact-name" type="text" placeholder="Alex Morgan" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-obsidian-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="contact-company" class="block text-xs font-medium text-slate-300">Company / Team</label>
+                    <input id="contact-company" type="text" placeholder="Security Engineering Team" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-obsidian-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-role" class="block text-xs font-medium text-slate-300">Role Focus</label>
+                  <select id="contact-role" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-obsidian-950 px-3.5 py-2 text-sm text-white focus:border-sky-400 focus:outline-none">
+                    <option value="Detection Engineer">Detection Engineer</option>
+                    <option value="SIEM / XDR Engineer">SIEM / XDR Engineer</option>
+                    <option value="Security Operations (SOC) Analyst">Security Operations (SOC) Analyst</option>
+                    <option value="Security Automation (SOAR) Engineer">Security Automation (SOAR) Engineer</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-medium text-slate-300">Message</label>
+                  <textarea id="contact-message" rows="3" placeholder="Share role details or preferred interview times..." class="mt-1.5 w-full rounded-lg border border-slate-700 bg-obsidian-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  Open Pre-Filled Email
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800/70 bg-obsidian-950 py-8">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <p>© 2026 Sreeram Kandukuri · Detection Engineer</p>
+        <p class="font-mono">Built with React, TypeScript &amp; Tailwind CSS</p>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-sky-500/40 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-sky-100 shadow-2xl"></div>
+
+    <script>
+      const DETECTION_SCENARIOS = [
+        {
+          id: 'windows-events',
+          sourceName: 'Windows Event Logs',
+          mitreTactic: 'Execution',
+          mitreTechniqueId: 'T1059.001',
+          mitreTechniqueName: 'PowerShell Encoded Command',
+          severity: 'High',
+          ruleTitle: 'Encoded PowerShell Execution via Process Creation (Event 4688)',
+          objective: 'Detect obfuscated PowerShell invocation using -EncodedCommand flags combined with hidden window execution in Windows Security Event Logs.',
+          queries: {
+            splunk: 'index=windows sourcetype="WinEventLog:Security" EventCode=4688\n| eval cmd=lower(CommandLine)\n| where match(NewProcessName, "(?i)powershell(\\\\.exe)?$")\n  AND (like(cmd, "%-enc%") OR like(cmd, "%-encodedcommand%"))\n  AND like(cmd, "%-w hidden%")\n| table _time, ComputerName, SubjectUserName, ParentProcessName, CommandLine',
+            xsiam: 'dataset = microsoft_windows_raw\n| filter event_id = 4688\n| filter lowercase(new_process_name) contains "powershell.exe"\n| filter lowercase(command_line) ~= "(-enc|-encodedcommand)"\n  and lowercase(command_line) contains "-w hidden"\n| fields _time, host_name, user_name, parent_process_name, command_line',
+            sumologic: '_sourceCategory=os/windows/security "4688"\n| parse "New Process Name:*\\r" as proc\n| parse "Process Command Line:*\\r" as cmd\n| where toLowerCase(proc) matches "*powershell*"\n  and (toLowerCase(cmd) matches "*-enc*" or toLowerCase(cmd) matches "*-encodedcommand*")\n  and toLowerCase(cmd) matches "*-w hidden*"\n| count by _sourceHost, proc, cmd'
+          },
+          sampleEvents: [
+            {
+              timestamp: '2026-03-14 09:12:04 UTC',
+              summary: 'Scheduled maintenance script running signed health check',
+              verdict: 'benign',
+              reason: 'Standard non-encoded script path with visible console window.',
+              fields: {
+                EventCode: '4688',
+                Host: 'WKSTN-FIN-04',
+                User: 'CORP\\svc_monitor',
+                Process: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',
+                CommandLine: 'powershell.exe -File C:\\Scripts\\Check-DiskHealth.ps1'
+              }
+            },
+            {
+              timestamp: '2026-03-14 09:14:29 UTC',
+              summary: 'Hidden PowerShell spawned by cmd.exe with Base64 payload',
+              verdict: 'match',
+              reason: 'Matches Event 4688 + powershell.exe + -enc + -w hidden criteria.',
+              fields: {
+                EventCode: '4688',
+                Host: 'WKSTN-OPS-19',
+                User: 'CORP\\a.sharma',
+                Process: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',
+                CommandLine: 'powershell.exe -NoP -W Hidden -Enc JABjAD0ATgBlAHcALQBPAGIAagBlAGMAdAA...'
+              }
+            }
+          ]
+        },
+        {
+          id: 'entra-id',
+          sourceName: 'Microsoft Entra ID',
+          mitreTactic: 'Credential Access',
+          mitreTechniqueId: 'T1110.003',
+          mitreTechniqueName: 'Password Spraying',
+          severity: 'High',
+          ruleTitle: 'High-Velocity Failed Sign-Ins Across Distinct Accounts',
+          objective: 'Identify potential password spray campaigns in Entra ID Sign-in logs where a single source IP generates authentication failures (50126) across multiple user principals.',
+          queries: {
+            splunk: 'index=azure sourcetype="azure:aad:signin" status.errorCode=50126\n| bin _time span=15m\n| stats dc(userPrincipalName) as distinct_users, count as failures by _time, ipAddress\n| where distinct_users >= 8 AND failures >= 10\n| sort -distinct_users',
+            xsiam: 'dataset = msft_azure_ad_signin_raw\n| filter status_error_code = 50126\n| comp count_distinct(user_principal_name) as distinct_users,\n       count() as failures by ip_address\n| filter distinct_users >= 8 and failures >= 10\n| sort desc distinct_users',
+            sumologic: '_sourceCategory=cloud/azure/entraid/signin "50126"\n| json "ipAddress", "userPrincipalName", "status.errorCode" as ip, upn, errCode\n| where errCode = "50126"\n| timeslice 15m\n| count_distinct(upn) as distinct_users, count as failures by _timeslice, ip\n| where distinct_users >= 8 and failures >= 10'
+          },
+          sampleEvents: [
+            {
+              timestamp: '2026-03-14 10:02:11 UTC',
+              summary: 'Single user mistyped password twice from corporate VPN',
+              verdict: 'benign',
+              reason: 'Only 1 distinct user principal; below multi-account spray threshold.',
+              fields: { ErrorCode: '50126 (Invalid credentials)', SourceIP: '198.51.100.14', DistinctUsers: '1', TotalFailures: '2', Window: '15m' }
+            },
+            {
+              timestamp: '2026-03-14 10:08:47 UTC',
+              summary: '14 distinct accounts targeted from single external IP in 9 minutes',
+              verdict: 'match',
+              reason: 'Exceeds threshold (14 distinct users >= 8, 16 failures >= 10) for error 50126.',
+              fields: { ErrorCode: '50126 (Invalid credentials)', SourceIP: '203.0.113.88', DistinctUsers: '14', TotalFailures: '16', Window: '15m' }
+            }
+          ]
+        },
+        {
+          id: 'unix-logs',
+          sourceName: 'Unix Logs',
+          mitreTactic: 'Privilege Escalation',
+          mitreTechniqueId: 'T1548.003',
+          mitreTechniqueName: 'Sudo & Sudoers Modification',
+          severity: 'Medium',
+          ruleTitle: 'Unauthorized Sudoers File Edit or Unexpected Root Shell Escalation',
+          objective: 'Monitor Unix auth/syslog streams for direct modification of /etc/sudoers or unexpected sudo root shell escalation.',
+          queries: {
+            splunk: 'index=unix sourcetype=linux_secure process=sudo\n| where like(_raw, "%COMMAND=/bin/bash%") OR like(_raw, "%/etc/sudoers%")\n| stats count by _time, host, user, TTY, PWD, COMMAND',
+            xsiam: 'dataset = unix_syslog_raw\n| filter process_name = "sudo"\n| filter raw_log contains "COMMAND=/bin/bash" or raw_log contains "/etc/sudoers"\n| fields _time, host_name, user_name, tty, command',
+            sumologic: '_sourceCategory=os/unix/auth "sudo"\n| parse "USER=* ;" as target_user\n| parse "COMMAND=*" as cmd\n| where cmd matches "*/bin/bash*" or cmd matches "*/etc/sudoers*"\n| count by _sourceHost, target_user, cmd'
+          },
+          sampleEvents: [
+            {
+              timestamp: '2026-03-14 11:20:05 UTC',
+              summary: 'Ops engineer ran systemctl status nginx via sudo',
+              verdict: 'benign',
+              reason: 'Routine service status command; no shell spawn or sudoers edit.',
+              fields: { Host: 'prod-web-02', Process: 'sudo', User: 'deploy', TargetUser: 'root', Command: '/usr/bin/systemctl status nginx' }
+            },
+            {
+              timestamp: '2026-03-14 11:24:18 UTC',
+              summary: 'Interactive root bash shell spawned via sudo from /tmp',
+              verdict: 'match',
+              reason: 'Matched sudo execution spawning /bin/bash from non-standard working directory.',
+              fields: { Host: 'prod-app-07', Process: 'sudo', User: 'www-data', TargetUser: 'root', Command: '/bin/bash (PWD=/tmp)' }
+            }
+          ]
+        },
+        {
+          id: 'endpoint-xdr',
+          sourceName: 'Endpoint / XDR Telemetry',
+          mitreTactic: 'Defense Evasion',
+          mitreTechniqueId: 'T1218.011',
+          mitreTechniqueName: 'System Binary Proxy Execution (Rundll32)',
+          severity: 'High',
+          ruleTitle: 'Suspicious Rundll32 Execution from User-Writable Temp Path',
+          objective: 'Detect LOLBin abuse in Endpoint/XDR process telemetry where rundll32.exe loads a DLL from user-writable AppData or Temp directories.',
+          queries: {
+            splunk: 'index=xdr sourcetype="xdr:process"\n| where match(process_name, "(?i)^rundll32\\\\.exe$")\n  AND match(command_line, "(?i)(\\\\\\\\AppData\\\\\\\\|\\\\\\\\Temp\\\\\\\\|\\\\\\\\Users\\\\\\\\Public\\\\\\\\)")\n| table _time, endpoint_name, actor_process, process_name, command_line',
+            xsiam: 'dataset = xdr_data\n| filter event_type = ENUM.PROCESS and event_sub_type = ENUM.PROCESS_START\n| filter lowercase(action_process_image_name) = "rundll32.exe"\n| filter lowercase(action_process_image_command_line) ~= "(\\\\\\\\appdata\\\\\\\\|\\\\\\\\temp\\\\\\\\|\\\\\\\\users\\\\\\\\public\\\\\\\\)"\n| fields _time, agent_hostname, actor_process_image_name, action_process_image_command_line',
+            sumologic: '_sourceCategory=security/xdr/endpoint "rundll32.exe"\n| json "endpoint_name", "process_name", "command_line" as host, proc, cmd\n| where toLowerCase(proc) = "rundll32.exe"\n  and (toLowerCase(cmd) matches "*\\appdata\\*" or toLowerCase(cmd) matches "*\\temp\\*")\n| count by host, proc, cmd'
+          },
+          sampleEvents: [
+            {
+              timestamp: '2026-03-14 14:05:32 UTC',
+              summary: 'Windows shell invoking PrintUI from System32',
+              verdict: 'benign',
+              reason: 'DLL loaded from trusted System32 path.',
+              fields: { Endpoint: 'LT-ENG-112', Parent: 'explorer.exe', Process: 'rundll32.exe', CommandLine: 'rundll32.exe C:\\Windows\\System32\\printui.dll,PrintUIEntry' }
+            },
+            {
+              timestamp: '2026-03-14 14:09:11 UTC',
+              summary: 'Rundll32 executing unsigned DLL staged in Users\\Public',
+              verdict: 'match',
+              reason: 'Matches rundll32.exe loading payload from user-writable \\Users\\Public\\ path.',
+              fields: { Endpoint: 'LT-SALES-08', Parent: 'winword.exe', Process: 'rundll32.exe', CommandLine: 'rundll32.exe C:\\Users\\Public\\update_helper.dll,DllRegisterServer' }
+            }
+          ]
+        }
+      ];
+
+      const SKILL_GROUPS = [
+        {
+          id: 'siem-xdr',
+          title: 'SIEM & XDR Platforms',
+          subtitle: 'Production detection engineering & threat monitoring',
+          icon: 'shield-alert',
+          items: [
+            { name: 'Splunk', context: 'SIEM search, log analysis & security monitoring' },
+            { name: 'Cortex XSIAM', context: 'XDR/SIEM telemetry correlation & detection engineering' },
+            { name: 'Sumo Logic', context: 'Cloud SIEM log analytics & alerting' },
+            { name: 'Endpoint / XDR Telemetry', context: 'Host activity investigation & threat detection' }
+          ]
+        },
+        {
+          id: 'telemetry-frameworks',
+          title: 'Log Sources & Frameworks',
+          subtitle: 'Multi-layer visibility across identity, OS, and endpoints',
+          icon: 'layers',
+          items: [
+            { name: 'MITRE ATT&CK', context: 'Adversary behavior mapping & detection coverage' },
+            { name: 'Windows Event Logs', context: 'Authentication, process, and security event analysis' },
+            { name: 'Microsoft Entra ID', context: 'Sign-in and Audit log monitoring' },
+            { name: 'Unix Logs', context: 'System, auth, and host-level log investigation' }
+          ]
+        },
+        {
+          id: 'soar-programming',
+          title: 'Automation & Programming',
+          subtitle: 'SOAR credentials plus multi-language software engineering',
+          icon: 'code-2',
+          items: [
+            { name: 'Tines (Basic & Advanced Certified)', context: 'Security workflow automation & orchestration' },
+            { name: 'Python', context: 'Machine learning, Django, and engineering automation' },
+            { name: 'C# & Java', context: 'Backend application development & OOP' },
+            { name: 'C & C++', context: 'Systems fundamentals & problem solving' },
+            { name: 'TypeScript & HTML', context: 'Frontend scripting & web interfaces' }
+          ]
+        },
+        {
+          id: 'frameworks-databases',
+          title: 'Web Frameworks & Databases',
+          subtitle: 'Clean architecture, relational data, and secure coding',
+          icon: 'database',
+          items: [
+            { name: 'ASP.NET Core & EF Core', context: 'Enterprise backend APIs & ORM' },
+            { name: 'Django', context: 'Full-stack Python web framework' },
+            { name: 'Angular', context: 'Frontend component architecture' },
+            { name: 'MySQL & MS SQL', context: 'Relational schema design & SQL querying' },
+            { name: 'SQLite', context: 'Lightweight application database storage' }
+          ]
+        }
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'glaucoma-detection',
+          title: 'Glaucoma Detection',
+          category: 'Machine Learning',
+          description: 'Developed a machine learning system to analyze eye images for early glaucoma diagnosis. Implemented a Convolutional Neural Network (CNN) to classify retinal imagery accurately, supporting early detection and helping reduce the risk of vision loss.',
+          keyFocus: 'CNN image classification pipeline & medical image processing',
+          technologies: ['Python', 'CNN', 'Image Processing'],
+          githubUrl: 'https://github.com/ramknss/Glaucoma-Detection'
+        },
+        {
+          id: 'railway-reservation',
+          title: 'Railway Reservation System',
+          category: 'Full-Stack Web',
+          description: 'Built a full-stack Railway Reservation System using Django, enabling train ticket booking with workflows for searching trains, checking seat availability, making reservations, and sharing journey reviews.',
+          keyFocus: 'Relational booking state, availability checks & Django MVC architecture',
+          technologies: ['Django', 'Python', 'SQLite'],
+          githubUrl: 'https://github.com/ramknss/Railway-Reservation-System'
+        },
+        {
+          id: 'bank-churn',
+          title: 'Bank Customer Churn Analysis',
+          category: 'Machine Learning',
+          description: 'Developed predictive machine learning models to identify bank customer churn by comparing Random Forest, Support Vector Machine (SVM), Logistic Regression, and K-Nearest Neighbors algorithms on customer behavioral patterns.',
+          keyFocus: 'Multi-model classification & behavioral pattern analysis',
+          technologies: ['Python', 'Random Forest', 'SVM', 'Logistic Regression', 'KNN'],
+          githubUrl: 'https://github.com/ramknss/Bank-Customer-Churn-Prediction'
+        }
+      ];
+
+      const SIEM_TABS = [
+        { id: 'splunk', label: 'Splunk', lang: 'SPL' },
+        { id: 'xsiam', label: 'Cortex XSIAM', lang: 'XQL' },
+        { id: 'sumologic', label: 'Sumo Logic', lang: 'Query' }
+      ];
+
+      let selectedScenarioId = DETECTION_SCENARIOS[0].id;
+      let selectedSiem = 'splunk';
+      let simulationRan = false;
+      let selectedSkillFilter = 'all';
+      let selectedProjectFilter = 'All';
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderWorkbench() {
+        const scenario = DETECTION_SCENARIOS.find((s) => s.id === selectedScenarioId) || DETECTION_SCENARIOS[0];
+        const scenarioTabsEl = document.getElementById('scenario-tabs');
+        scenarioTabsEl.innerHTML = DETECTION_SCENARIOS.map((item) => {
+          const active = item.id === scenario.id;
+          return `<button type="button" role="tab" aria-selected="${active}" data-scenario="${item.id}" class="rounded-xl border px-4 py-3 text-left transition ${
+            active
+              ? 'border-sky-500/60 bg-sky-500/10 text-white shadow-md shadow-sky-950/40'
+              : 'border-slate-800 bg-obsidian-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+          }">
+            <span class="block font-mono text-[11px] text-sky-400">${escapeHtml(item.mitreTechniqueId)}</span>
+            <span class="mt-0.5 block text-sm font-semibold">${escapeHtml(item.sourceName)}</span>
+            <span class="mt-0.5 block text-xs text-slate-400">${escapeHtml(item.mitreTactic)}</span>
+          </button>`;
+        }).join('');
+
+        document.getElementById('rule-severity').textContent = 'Severity: ' + scenario.severity;
+        document.getElementById('rule-mitre').textContent = 'MITRE ATT&CK · ' + scenario.mitreTechniqueId + ' (' + scenario.mitreTechniqueName + ')';
+        document.getElementById('rule-title').textContent = scenario.ruleTitle;
+        document.getElementById('rule-objective').textContent = scenario.objective;
+
+        const siemTabsEl = document.getElementById('siem-tabs');
+        siemTabsEl.innerHTML = SIEM_TABS.map((tab) => {
+          const active = selectedSiem === tab.id;
+          return `<button type="button" role="tab" aria-selected="${active}" data-siem="${tab.id}" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'bg-sky-500/20 text-sky-200 ring-1 ring-inset ring-sky-500/40'
+              : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+          }">
+            <i data-lucide="terminal" class="h-3.5 w-3.5"></i>
+            ${escapeHtml(tab.label)}
+            <span class="font-mono text-[10px] opacity-75">${escapeHtml(tab.lang)}</span>
+          </button>`;
+        }).join('');
+
+        document.getElementById('query-code').textContent = scenario.queries[selectedSiem];
+
+        const simBtn = document.getElementById('run-sim-btn');
+        if (simulationRan) {
+          simBtn.className = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-obsidian-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600';
+          simBtn.innerHTML = '<i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i><span>Reset</span>';
+        } else {
+          simBtn.className = 'inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400';
+          simBtn.innerHTML = '<i data-lucide="play" class="h-3.5 w-3.5"></i><span>Run Test</span>';
+        }
+
+        const eventsEl = document.getElementById('telemetry-events');
+        eventsEl.innerHTML = scenario.sampleEvents.map((evt) => {
+          const isAlert = simulationRan && evt.verdict === 'match';
+          const isPass = simulationRan && evt.verdict === 'benign';
+          const cardCls = isAlert
+            ? 'border-amber-500/50 bg-amber-500/10'
+            : isPass
+              ? 'border-emerald-500/35 bg-emerald-500/5'
+              : 'border-slate-800 bg-obsidian-950/75';
+          const badge = simulationRan
+            ? evt.verdict === 'match'
+              ? '<span class="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300"><i data-lucide="alert-triangle" class="h-3 w-3"></i>ALERT TRIGGERED</span>'
+              : '<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300"><i data-lucide="check-circle-2" class="h-3 w-3"></i>BENIGN · FILTERED</span>'
+            : '<span class="rounded-full bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] text-slate-400">PENDING EVAL</span>';
+
+          const fieldsHtml = Object.entries(evt.fields).map(([k, v]) =>
+            `<div class="flex gap-2"><dt class="shrink-0 text-slate-500">${escapeHtml(k)}:</dt><dd class="break-all text-slate-300">${escapeHtml(v)}</dd></div>`
+          ).join('');
+
+          const triageHtml = simulationRan
+            ? `<p class="mt-3 border-t border-slate-800/80 pt-2.5 text-xs text-slate-300"><span class="font-semibold text-slate-200">Triage note:</span> ${escapeHtml(evt.reason)}</p>`
+            : '';
+
+          return `<div class="rounded-xl border p-4 transition ${cardCls}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-slate-400">${escapeHtml(evt.timestamp)}</span>
+              ${badge}
+            </div>
+            <p class="mt-2 text-xs font-semibold text-slate-100">${escapeHtml(evt.summary)}</p>
+            <dl class="mt-2.5 space-y-1 font-mono text-[11px]">${fieldsHtml}</dl>
+            ${triageHtml}
+          </div>`;
+        }).join('');
+
+        refreshIcons();
+      }
+
+      function renderSkills() {
+        const filtersEl = document.getElementById('skill-filters');
+        const allOptions = [{ id: 'all', title: 'All Domains' }].concat(SKILL_GROUPS.map((g) => ({ id: g.id, title: g.title })));
+        filtersEl.innerHTML = allOptions.map((opt) => {
+          const active = selectedSkillFilter === opt.id;
+          return `<button type="button" data-skill-filter="${opt.id}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'bg-sky-500 text-slate-950'
+              : 'border border-slate-800 bg-obsidian-900 text-slate-300 hover:border-slate-700'
+          }">${escapeHtml(opt.title)}</button>`;
+        }).join('');
+
+        const visible = selectedSkillFilter === 'all' ? SKILL_GROUPS : SKILL_GROUPS.filter((g) => g.id === selectedSkillFilter);
+        const gridEl = document.getElementById('skills-grid');
+        gridEl.innerHTML = visible.map((group) => `
+          <div class="rounded-2xl border border-slate-800 bg-obsidian-900/80 p-6 transition hover:border-slate-700">
+            <div class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+                <i data-lucide="${group.icon}" class="h-4 w-4"></i>
+              </span>
+              <div>
+                <h3 class="text-base font-bold text-white">${escapeHtml(group.title)}</h3>
+                <p class="text-xs text-slate-400">${escapeHtml(group.subtitle)}</p>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-3">
+              ${group.items.map((item) => `
+                <li class="rounded-xl border border-slate-800/80 bg-obsidian-950/70 px-3.5 py-2.5">
+                  <span class="block font-mono text-xs font-semibold text-sky-200">${escapeHtml(item.name)}</span>
+                  <span class="mt-0.5 block text-xs text-slate-400">${escapeHtml(item.context)}</span>
+                </li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+        refreshIcons();
+      }
+
+      function renderProjects() {
+        const filters = ['All', 'Machine Learning', 'Full-Stack Web'];
+        const filtersEl = document.getElementById('project-filters');
+        filtersEl.innerHTML = filters.map((item) => {
+          const active = selectedProjectFilter === item;
+          return `<button type="button" data-project-filter="${item}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'bg-sky-500 text-slate-950'
+              : 'border border-slate-800 bg-obsidian-900 text-slate-300 hover:border-slate-700'
+          }">${escapeHtml(item)}</button>`;
+        }).join('');
+
+        const visible = selectedProjectFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === selectedProjectFilter);
+        const gridEl = document.getElementById('projects-grid');
+        gridEl.innerHTML = visible.map((project) => `
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-obsidian-900/80 p-6 transition hover:border-sky-500/40">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-obsidian-950 text-sky-400">
+                  <i data-lucide="folder-git-2" class="h-4 w-4"></i>
+                </span>
+                <span class="rounded-full border border-slate-800 bg-obsidian-950 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">${escapeHtml(project.category)}</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">${escapeHtml(project.title)}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(project.description)}</p>
+              <p class="mt-3 rounded-lg border border-slate-800/80 bg-obsidian-950/70 px-3 py-2 text-xs text-slate-400">
+                <span class="font-semibold text-slate-200">Focus:</span> ${escapeHtml(project.keyFocus)}
+              </p>
+            </div>
+            <div class="mt-5 border-t border-slate-800/80 pt-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.technologies.map((tech) => `<span class="rounded-md bg-slate-800/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">${escapeHtml(tech)}</span>`).join('')}
+              </div>
+              <a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 transition hover:text-sky-300">
+                View Repository on GitHub
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
+          </article>
+        `).join('');
+        refreshIcons();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderWorkbench();
+        renderSkills();
+        renderProjects();
+
+        // Interactive 3D tilt floating portrait
+        const portraitCard = document.getElementById('portrait-tilt-card');
+        const portraitGlare = document.getElementById('portrait-glare');
+        const pillTop = document.getElementById('portrait-pill-top');
+        const pillBottom = document.getElementById('portrait-pill-bottom');
+        const portraitToggleBtn = document.getElementById('portrait-toggle-btn');
+        const portraitOverlay = document.getElementById('portrait-overlay');
+        const portraitHint = document.getElementById('portrait-hint');
+        const photoUploadBtn = document.getElementById('photo-upload-btn');
+        const photoUploadInput = document.getElementById('photo-upload-input');
+        const heroPortraitImg = document.getElementById('hero-portrait-img');
+
+        portraitCard.addEventListener('mousemove', (e) => {
+          const rect = portraitCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotateY = (x - 0.5) * 16;
+          const rotateX = (0.5 - y) * 16;
+          portraitCard.style.transition = 'transform 120ms ease-out';
+          portraitCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.02)`;
+          portraitGlare.style.background = `radial-gradient(circle at ${Math.round(x * 100)}% ${Math.round(y * 100)}%, rgba(56, 189, 248, 0.24), transparent 58%)`;
+          portraitGlare.style.opacity = '1';
+          if (pillTop) {
+            pillTop.style.transition = 'transform 120ms ease-out';
+            pillTop.style.transform = `translate3d(${(-rotateY * 0.65).toFixed(1)}px, ${(rotateX * 0.65).toFixed(1)}px, 32px)`;
+          }
+          if (pillBottom) {
+            pillBottom.style.transition = 'transform 120ms ease-out';
+            pillBottom.style.transform = `translate3d(${(rotateY * 0.65).toFixed(1)}px, ${(-rotateX * 0.65).toFixed(1)}px, 32px)`;
+          }
+        });
+
+        portraitCard.addEventListener('mouseleave', () => {
+          portraitCard.style.transition = 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+          portraitCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+          portraitGlare.style.opacity = '0';
+          if (pillTop) {
+            pillTop.style.transition = 'transform 500ms ease';
+            pillTop.style.transform = 'translate3d(0px, 0px, 0px)';
+          }
+          if (pillBottom) {
+            pillBottom.style.transition = 'transform 500ms ease';
+            pillBottom.style.transform = 'translate3d(0px, 0px, 0px)';
+          }
+        });
+
+        portraitToggleBtn.addEventListener('click', () => {
+          const isHidden = portraitOverlay.classList.toggle('hidden');
+          portraitHint.classList.toggle('hidden', !isHidden);
+          portraitToggleBtn.setAttribute('aria-pressed', String(!isHidden));
+        });
+
+        photoUploadBtn.addEventListener('click', () => photoUploadInput.click());
+        photoUploadInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') {
+              heroPortraitImg.src = reader.result;
+              showToast('Preview photo updated');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Scenario & SIEM tab delegation
+        document.getElementById('scenario-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-scenario]');
+          if (!btn) return;
+          selectedScenarioId = btn.dataset.scenario;
+          simulationRan = false;
+          renderWorkbench();
+        });
+
+        document.getElementById('siem-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-siem]');
+          if (!btn) return;
+          selectedSiem = btn.dataset.siem;
+          renderWorkbench();
+        });
+
+        document.getElementById('run-sim-btn').addEventListener('click', () => {
+          simulationRan = !simulationRan;
+          renderWorkbench();
+        });
+
+        document.getElementById('copy-query-btn').addEventListener('click', () => {
+          const scenario = DETECTION_SCENARIOS.find((s) => s.id === selectedScenarioId) || DETECTION_SCENARIOS[0];
+          copyToClipboard(scenario.queries[selectedSiem], 'Detection query copied to clipboard');
+          const lbl = document.getElementById('copy-query-label');
+          lbl.textContent = 'Copied';
+          setTimeout(() => { lbl.textContent = 'Copy Query'; }, 1800);
+        });
+
+        // Skill & project filters
+        document.getElementById('skill-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-skill-filter]');
+          if (!btn) return;
+          selectedSkillFilter = btn.dataset.skillFilter;
+          renderSkills();
+        });
+
+        document.getElementById('project-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-project-filter]');
+          if (!btn) return;
+          selectedProjectFilter = btn.dataset.projectFilter;
+          renderProjects();
+        });
+
+        // Copy contact buttons
+        document.getElementById('hero-copy-email-btn').addEventListener('click', () => {
+          copyToClipboard('sreeramknss@gmail.com', 'Email copied to clipboard');
+          const lbl = document.getElementById('hero-copy-email-label');
+          lbl.textContent = 'Email Copied';
+          setTimeout(() => { lbl.textContent = 'Copy Email'; }, 1800);
+        });
+
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+          copyToClipboard('sreeramknss@gmail.com', 'Email copied to clipboard');
+        });
+
+        document.getElementById('copy-phone-btn').addEventListener('click', () => {
+          copyToClipboard('+91 9493054250', 'Phone number copied to clipboard');
+        });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const company = document.getElementById('contact-company').value.trim();
+          const role = document.getElementById('contact-role').value;
+          const msg = document.getElementById('contact-message').value.trim();
+          const subject = encodeURIComponent('Interview Inquiry: ' + role + (company ? ' at ' + company : ''));
+          const bodyLines = [
+            'Hi Sreeram,',
+            '',
+            msg || 'I reviewed your Detection Engineering portfolio and would like to connect regarding a ' + role + ' opportunity.',
+            '',
+            name ? 'Best regards,\n' + name + (company ? ' (' + company + ')' : '') : 'Best regards,'
+          ];
+          window.location.href = 'mailto:sreeramknss@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+          showToast('Opening your email client with a pre-filled message');
+        });
+
+        // Active nav highlighting
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = ['workbench', 'experience', 'skills', 'projects', 'credentials', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            const visible = entries.filter((en) => en.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (!visible[0]) return;
+            const activeId = visible[0].target.id;
+            navLinks.forEach((link) => {
+              const match = link.dataset.nav === activeId;
+              link.className = 'nav-link rounded-md px-3 py-1.5 text-sm font-medium transition ' + (match ? 'bg-sky-500/10 text-sky-300' : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-100');
+            });
+          }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] });
+          sections.forEach((sec) => observer.observe(sec));
+        }
+      });
+    </script>
+  </body>
+</html>

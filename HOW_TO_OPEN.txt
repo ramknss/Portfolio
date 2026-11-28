@@ -1,0 +1,9 @@
+HOW TO RUN LOCALLY (NO SERVER NEEDED)
+=====================================
+1. Extract this ZIP folder anywhere on your computer.
+2. Double-click index.html — it opens directly in Chrome, Edge, Firefox, or Safari.
+3. To use your own photo, replace profile-photo.jpg (keep the same filename) and refresh.
+4. To update your resume, replace Sreeram_Kandukuri_Resume.pdf and refresh.
+
+Note: An internet connection is only needed to load Tailwind CSS, Lucide icons, and Google Fonts from CDN.
+To publish on GitHub Pages without a build step, upload index.html, profile-photo.jpg, and Sreeram_Kandukuri_Resume.pdf to your repository root and enable Pages from the main branch.
